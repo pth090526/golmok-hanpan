@@ -4,7 +4,7 @@
   "private": true,
   "description": "골목한판 - 시니어 레트로 리듬게임",
   "scripts": {
-    "build": "rm -rf www && mkdir -p www && cp index.html www/",
+    "build": "rm -rf www && mkdir -p www && cp index.html www/ && cp -r fonts www/",
     "sync": "npm run build && npx cap sync android"
   },
   "dependencies": {
@@ -12,9 +12,7 @@
     "@capacitor/clipboard": "^8.0.1",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
-    "@capacitor/share": "^8.0.3",
-    "@fontsource/black-han-sans": "^5.3.0",
-    "@fontsource/noto-sans-kr": "^5.3.1"
+    "@capacitor/share": "^8.0.3"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",

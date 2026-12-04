@@ -7,8 +7,7 @@
 <meta name="description" content="골목한판 — 우리 세대 추억 리듬 놀이">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 html,body{margin:0;height:100%;background:#2b1d12;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-user-select:none;user-select:none}
 canvas{display:block;width:100vw;height:100vh;touch-action:none}
@@ -261,7 +260,7 @@ const S1={
     shops.forEach((s,i)=>{const x=i*bw+5,y=sh*0.32,h=sh*0.43,w=bw-10;g.fillStyle=s[1];g.fillRect(x,y,w,h);g.fillStyle='#4a3424';g.fillRect(x-3,y-6,w+6,8);
       g.fillStyle='#2f2117';g.fillRect(x+w*0.3,y+h*0.4,w*0.4,h*0.6);g.fillStyle='#e9d9b0';g.fillRect(x+w*0.06,y+h*0.15,w*0.18,h*0.25);g.fillRect(x+w*0.76,y+h*0.15,w*0.18,h*0.25);
       g.fillStyle='#f6e7c8';g.fillRect(x+4,y-sh*0.13,w-8,sh*0.11);g.strokeStyle='#4a3424';g.lineWidth=2;g.strokeRect(x+4,y-sh*0.13,w-8,sh*0.11);
-      g.fillStyle='#7a2e1e';g.font=`bold ${Math.min(22,w*0.22)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s[0],x+w/2,y-sh*0.075);
+      g.fillStyle='#7a2e1e';g.font=`bold ${Math.min(22,w*0.22)}px "Noto Sans KR",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s[0],x+w/2,y-sh*0.075);
       if(i===1){const px=x+w*0.15,py=y+h*0.45;g.fillStyle='#fff';g.fillRect(px-5,py,10,h*0.4);g.fillStyle='#c33';for(let k=0;k<4;k++)g.fillRect(px-5,py+((k*12+st*30)%(h*0.4)),10,4);}});
     g.fillStyle='#c9a46a';g.fillRect(0,sh*0.75,W,sh*0.25);g.fillStyle='#b8925a';for(let i=0;i<8;i++)g.fillRect((i*137)%W,sh*0.8+(i%3)*sh*0.06,24,3);
     g.fillStyle='#5a3b22';g.fillRect(W*0.5-4,sh*0.05,8,sh*0.75);g.fillRect(W*0.5-22,sh*0.12,44,5);
@@ -364,16 +363,16 @@ const S3={
       if(i<boarded+2){g.fillStyle=i<2?'#5a4030':'#3b2a1c';g.beginPath();g.arc(wx+bw*0.055,wy+bh*0.2,bh*0.07,0,7);g.fill();}}
     g.fillStyle='#3f5a5e';g.fillRect(doorX,by+bh*0.12,bw*0.1,bh*0.82);g.fillStyle='#a9cdd3';g.fillRect(doorX+4,by+bh*0.16,bw*0.1-8,bh*0.3);
     g.fillStyle='#a9cdd3';g.fillRect(bx+bw*0.92,by+bh*0.12,bw*0.07,bh*0.36);g.fillStyle='#ffe9a8';g.beginPath();g.arc(bx+bw*0.97,by+bh*0.72,bh*0.06,0,7);g.fill();
-    g.fillStyle='#f6ecd2';g.fillRect(bx+bw*0.7,by-bh*0.12,bw*0.16,bh*0.12);g.fillStyle='#7a2e1e';g.font=`bold ${Math.round(bh*0.09)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('56번',bx+bw*0.78,by-bh*0.06);
+    g.fillStyle='#f6ecd2';g.fillRect(bx+bw*0.7,by-bh*0.12,bw*0.16,bh*0.12);g.fillStyle='#7a2e1e';g.font=`bold ${Math.round(bh*0.09)}px "Noto Sans KR",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('56번',bx+bw*0.78,by-bh*0.06);
     for(const wx of[bx+bw*0.2,bx+bw*0.72]){const r=bh*0.17,cy=sh*0.86;g.fillStyle='#222';g.beginPath();g.arc(wx,cy,r,0,7);g.fill();g.strokeStyle='#888';g.lineWidth=3;const a=off/r;
       g.beginPath();for(let k=0;k<3;k++){g.moveTo(wx,cy);g.lineTo(wx+Math.cos(a+k*2.09)*r*0.7,cy+Math.sin(a+k*2.09)*r*0.7);}g.stroke();}
     // 정류장 표지판 + 기다리는 사람
     for(const s of P.stops){if(s.sx<-60||s.sx>W+60)continue;g.fillStyle='#555';g.fillRect(s.sx-2,sh*0.5,4,sh*0.43);g.fillStyle='#2f6fb0';g.beginPath();g.arc(s.sx,sh*0.48,sh*0.06,0,7);g.fill();
-      g.fillStyle='#fff';g.font=`bold ${Math.round(sh*0.05)}px sans-serif`;g.fillText('정',s.sx,sh*0.48);
-      g.font=`bold ${Math.round(sh*0.055)}px sans-serif`;const tw=g.measureText(s.name).width+12;g.fillStyle='#f6ecd2';g.fillRect(s.sx-tw/2,sh*0.56,tw,sh*0.08);g.fillStyle='#2b1d12';g.fillText(s.name,s.sx,sh*0.6);}
+      g.fillStyle='#fff';g.font=`bold ${Math.round(sh*0.05)}px "Noto Sans KR",sans-serif`;g.fillText('정',s.sx,sh*0.48);
+      g.font=`bold ${Math.round(sh*0.055)}px "Noto Sans KR",sans-serif`;const tw=g.measureText(s.name).width+12;g.fillStyle='#f6ecd2';g.fillRect(s.sx-tw/2,sh*0.56,tw,sh*0.08);g.fillStyle='#2b1d12';g.fillText(s.name,s.sx,sh*0.6);}
     for(const w of waiting)drawWalker(w.x,sh*0.97,{kind:w.k,dir:-1,still:w.still},st,0.62);
     const cur=P.stops.find(s=>st>=s.t&&st<s.t+4);
-    if(cur){g.fillStyle='rgba(43,29,18,.75)';g.fillRect(0,8,W,34);g.fillStyle='#ffe9b8';g.font='bold 20px sans-serif';g.fillText(`이번 정류장은 ${cur.name}입니다`,W/2,25);}
+    if(cur){g.fillStyle='rgba(43,29,18,.75)';g.fillRect(0,8,W,34);g.fillStyle='#ffe9b8';g.font='bold 20px "Noto Sans KR",sans-serif';g.fillText(`이번 정류장은 ${cur.name}입니다`,W/2,25);}
     g.fillStyle='rgba(60,35,15,.15)';g.fillRect(0,0,W,sh);},
   drawLanes(st,top,bw,spd){g.fillStyle='#2f7f86';g.fillRect(0,top,W,H-top);g.fillStyle='rgba(255,255,255,.25)';
     for(let y=top+20;y<H;y+=40)for(const x of[14,W-14]){g.beginPath();g.arc(x,y,3,0,7);g.fill();}
@@ -404,9 +403,9 @@ function pop(x,y,text,color){pops.push({x,y,text,color,t:performance.now()});}
 // ===== 루프 =====
 function drawFx(st){const t=performance.now();
   sparks=sparks.filter(s=>s.life>0);for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=0.25;s.life-=0.04;g.fillStyle=s.c?`rgba(255,${180+Math.random()*60|0},60,${s.life})`:`rgba(245,240,225,${s.life})`;g.fillRect(s.x,s.y,4,4);}
-  pops=pops.filter(p=>t-p.t<650);for(const p of pops){const k=(t-p.t)/650;g.globalAlpha=1-k;g.fillStyle=p.color;g.font=`bold ${34+k*8}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.strokeStyle='#2b1d12';g.lineWidth=5;g.strokeText(p.text,p.x,p.y-k*30);g.fillText(p.text,p.x,p.y-k*30);g.globalAlpha=1;}
+  pops=pops.filter(p=>t-p.t<650);for(const p of pops){const k=(t-p.t)/650;g.globalAlpha=1-k;g.fillStyle=p.color;g.font=`bold ${34+k*8}px "Noto Sans KR",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.strokeStyle='#2b1d12';g.lineWidth=5;g.strokeText(p.text,p.x,p.y-k*30);g.fillText(p.text,p.x,p.y-k*30);g.globalAlpha=1;}
   if(state==='play'){const b=Math.floor(st/BEAT);
-    if(st<8*BEAT){const txt=b<4?'준비~':['하나','둘','셋','넷'][b-4];g.fillStyle='#ffe9b8';g.strokeStyle='#2b1d12';g.lineWidth=6;g.font='bold 46px sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText(txt,W/2,(sceneH+hitY)/2);g.fillText(txt,W/2,(sceneH+hitY)/2);}
+    if(st<8*BEAT){const txt=b<4?'준비~':['하나','둘','셋','넷'][b-4];g.fillStyle='#ffe9b8';g.strokeStyle='#2b1d12';g.lineWidth=6;g.font='bold 46px "Noto Sans KR",sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText(txt,W/2,(sceneH+hitY)/2);g.fillText(txt,W/2,(sceneH+hitY)/2);}
     g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,6);g.fillStyle='#e0892b';g.fillRect(0,0,W*Math.min(1,Math.max(0,st/END_T)),6);}}
 function loop(){const s=stage||S1,st=state==='play'?songT():0;
   if(state==='play'){for(const n of notes){if(!n.done&&st-n.t>WIN_GOOD){n.done=true;n.res='miss';score.miss++;pop(laneX[n.lane],hitY-90,'아이고!','#ff9a7a');}}if(st>END_T)endGame();}
@@ -414,7 +413,7 @@ function loop(){const s=stage||S1,st=state==='play'?songT():0;
   g.setLineDash([10,8]);g.strokeStyle='rgba(255,230,160,.7)';g.lineWidth=3;g.beginPath();g.moveTo(0,hitY);g.lineTo(W,hitY);g.stroke();g.setLineDash([]);
   if(stage)for(const n of notes){const y=hitY-(n.t-st)*spd;if(y<top-40||y>H+40)continue;s.drawNote(laneX[n.lane],y,n.res);}
   for(const l of['L','R'])drawTool(l,s.tool);
-  g.font='bold 18px sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=4;g.strokeStyle='rgba(43,29,18,.75)';g.fillStyle='#fbeed7';
+  g.font='bold 18px "Noto Sans KR",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=4;g.strokeStyle='rgba(43,29,18,.75)';g.fillStyle='#fbeed7';
   for(const [l,t] of [['L','왼손'],['R','오른손']]){g.strokeText(t,laneX[l],H-22);g.fillText(t,laneX[l],H-22);}
   drawFx(st);requestAnimationFrame(loop);}
 
@@ -467,17 +466,17 @@ $('menuBtn').onclick=goHome;
 function makeCard(r){const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');
   x.fillStyle='#2b1d12';x.fillRect(0,0,1080,1080);x.fillStyle='#f6dfae';x.fillRect(40,40,1000,1000);
   x.fillStyle='#e9c27f';x.fillRect(40,700,1000,340);x.strokeStyle='#5a3b22';x.lineWidth=10;x.strokeRect(40,40,1000,1000);
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#7a2e1e';x.font='bold 64px sans-serif';x.fillText('골목한판',540,140);
-  x.fillStyle='#5a3b22';x.font='bold 46px sans-serif';x.fillText(`${r.stage.icon} ${r.stage.name}`,540,230);
-  x.fillStyle='#2b1d12';x.font='bold 54px sans-serif';x.fillText((r.nick?r.nick+'님 · ':'')+r.rank.replace(/^\S+\s/,''),540,315);
-  x.font='bold 42px sans-serif';x.fillText('⚡ 내 순발력 나이',540,395);
-  x.fillStyle='#e0892b';x.font='bold 140px sans-serif';x.fillText(r.age+'세',540,495);
-  if(r.diff>0){x.fillStyle='#3c7a2a';x.font='bold 44px sans-serif';x.fillText(`실제 ${r.real}세보다 ${r.diff}살 젊어요!`,540,585);}
-  x.fillStyle='#5a3b22';x.font='bold 38px sans-serif';x.fillText(`${r.stage.skill} 정확도 ${r.acc}점`,540,r.diff>0?640:600);
-  x.font='26px sans-serif';x.fillText('(재미로 보는 숫자예요)',540,r.diff>0?678:645);
-  x.fillStyle=r.ok?'#3c7a2a':'#a0442f';x.font='bold 54px sans-serif';x.fillText(r.ok?'⭕ 눈썰미 퀴즈 정답!':'❌ 눈썰미 퀴즈는 아깝게…',540,790);
-  x.fillStyle='#2b1d12';x.font='bold 44px sans-serif';x.fillText('나도 한 판 해볼까? 👇',540,900);
-  x.font='36px sans-serif';x.fillText(SITE.replace('https://',''),540,965);return c;}
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#7a2e1e';x.font='bold 64px "Noto Sans KR",sans-serif';x.fillText('골목한판',540,140);
+  x.fillStyle='#5a3b22';x.font='bold 46px "Noto Sans KR",sans-serif';x.fillText(`${r.stage.icon} ${r.stage.name}`,540,230);
+  x.fillStyle='#2b1d12';x.font='bold 54px "Noto Sans KR",sans-serif';x.fillText((r.nick?r.nick+'님 · ':'')+r.rank.replace(/^\S+\s/,''),540,315);
+  x.font='bold 42px "Noto Sans KR",sans-serif';x.fillText('⚡ 내 순발력 나이',540,395);
+  x.fillStyle='#e0892b';x.font='bold 140px "Noto Sans KR",sans-serif';x.fillText(r.age+'세',540,495);
+  if(r.diff>0){x.fillStyle='#3c7a2a';x.font='bold 44px "Noto Sans KR",sans-serif';x.fillText(`실제 ${r.real}세보다 ${r.diff}살 젊어요!`,540,585);}
+  x.fillStyle='#5a3b22';x.font='bold 38px "Noto Sans KR",sans-serif';x.fillText(`${r.stage.skill} 정확도 ${r.acc}점`,540,r.diff>0?640:600);
+  x.font='26px "Noto Sans KR",sans-serif';x.fillText('(재미로 보는 숫자예요)',540,r.diff>0?678:645);
+  x.fillStyle=r.ok?'#3c7a2a':'#a0442f';x.font='bold 54px "Noto Sans KR",sans-serif';x.fillText(r.ok?'⭕ 눈썰미 퀴즈 정답!':'❌ 눈썰미 퀴즈는 아깝게…',540,790);
+  x.fillStyle='#2b1d12';x.font='bold 44px "Noto Sans KR",sans-serif';x.fillText('나도 한 판 해볼까? 👇',540,900);
+  x.font='36px "Noto Sans KR",sans-serif';x.fillText(SITE.replace('https://',''),540,965);return c;}
 // 앱(Capacitor)에서는 WebView가 navigator.share 파일 공유를 못 하므로 네이티브 공유 시트 사용
 const CAP=window.Capacitor;
 function capPlugin(n){try{return CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.Plugins&&CAP.Plugins[n]||null;}catch(e){return null;}}
@@ -486,7 +485,8 @@ async function nativeShare(c,text){const Share=capPlugin('Share'),FS=capPlugin('
     if(FS){const w=await FS.writeFile({path:'golmok-hanpan.png',data:c.toDataURL('image/png').split(',')[1],directory:'CACHE'});files=[w.uri];}
     await Share.share({title:'골목한판',text:text+'\n'+SITE,files,dialogTitle:'자랑하기'});return true;}
   catch(e){const m=String(e&&(e.message||e)||'');if(/cancel/i.test(m))return true;console.warn('native share failed',m);return false;}}
-async function share(){if(!lastResult)return;const c=makeCard(lastResult),text=shareText();
+async function share(){if(!lastResult)return;try{await Promise.all(['bold 44px "Noto Sans KR"','36px "Noto Sans KR"'].map(f=>document.fonts.load(f,'골목한판 0123')));}catch(e){}
+  const c=makeCard(lastResult),text=shareText();
   if(capPlugin('Share')&&await nativeShare(c,text))return;
   try{const blob=await new Promise(res=>c.toBlob(res,'image/png'));const file=new File([blob],'golmok-hanpan.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+'\n'+SITE});return;}}
