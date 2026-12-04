@@ -474,7 +474,16 @@ function makeCard(r){const c=document.createElement('canvas');c.width=1080;c.hei
   x.fillStyle=r.ok?'#3c7a2a':'#a0442f';x.font='bold 54px sans-serif';x.fillText(r.ok?'⭕ 눈썰미 퀴즈 정답!':'❌ 눈썰미 퀴즈는 아깝게…',540,790);
   x.fillStyle='#2b1d12';x.font='bold 44px sans-serif';x.fillText('나도 한 판 해볼까? 👇',540,900);
   x.font='36px sans-serif';x.fillText(SITE.replace('https://',''),540,965);return c;}
+// 앱(Capacitor)에서는 WebView가 navigator.share 파일 공유를 못 하므로 네이티브 공유 시트 사용
+const CAP=window.Capacitor;
+function capPlugin(n){try{return CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.Plugins&&CAP.Plugins[n]||null;}catch(e){return null;}}
+async function nativeShare(c,text){const Share=capPlugin('Share'),FS=capPlugin('Filesystem');if(!Share)return false;
+  try{let files;
+    if(FS){const w=await FS.writeFile({path:'golmok-hanpan.png',data:c.toDataURL('image/png').split(',')[1],directory:'CACHE'});files=[w.uri];}
+    await Share.share({title:'골목한판',text:text+'\n'+SITE,files,dialogTitle:'자랑하기'});return true;}
+  catch(e){const m=String(e&&(e.message||e)||'');if(/cancel/i.test(m))return true;console.warn('native share failed',m);return false;}}
 async function share(){if(!lastResult)return;const c=makeCard(lastResult),text=shareText();
+  if(capPlugin('Share')&&await nativeShare(c,text))return;
   try{const blob=await new Promise(res=>c.toBlob(res,'image/png'));const file=new File([blob],'golmok-hanpan.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+'\n'+SITE});return;}}
   catch(e){if(e&&e.name==='AbortError')return;}
@@ -482,6 +491,7 @@ async function share(){if(!lastResult)return;const c=makeCard(lastResult),text=s
 $('shareBtn').onclick=share;
 $('cardClose').onclick=()=>{hideAll();$('resultOv').classList.remove('hidden');};
 $('copyBtn').onclick=async()=>{const text=shareText()+'\n'+SITE;
+  const Clip=capPlugin('Clipboard');if(Clip){try{await Clip.write({string:text});$('copyMsg').textContent='복사됐어요! 카톡에 붙여넣기 하세요';return;}catch(e){}}
   try{await navigator.clipboard.writeText(text);$('copyMsg').textContent='복사됐어요! 카톡에 붙여넣기 하세요';}catch(e){$('copyMsg').textContent=SITE;}};
 
 function shareText(){const r=lastResult;return `[골목한판] ${r.stage.name} — 내 순발력 나이 ${r.age}세!${r.diff>0?` (실제보다 ${r.diff}살 젊음)`:''} 나도 한 판 해볼까?`;}
