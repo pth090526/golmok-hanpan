@@ -12,9 +12,12 @@
     "@capacitor/clipboard": "^8.0.1",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
-    "@capacitor/share": "^8.0.3"
+    "@capacitor/share": "^8.0.3",
+    "@fontsource/black-han-sans": "^5.3.0",
+    "@fontsource/noto-sans-kr": "^5.3.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.6.3"
   }
 }
